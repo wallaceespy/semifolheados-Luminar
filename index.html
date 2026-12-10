@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1f1a14">
+    <script>
+        // Aplica o tema salvo antes da página aparecer (evita "piscar")
+        try {
+            var t = localStorage.getItem('lumina_theme') ||
+                (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', t);
+        } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
+    </script>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Lumina Folheados</title>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Lumina <span>Folheados</span></div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-category="all">Início</a></li>
+                        <li><a href="#" class="nav-link" data-category="cordao">Cordões</a></li>
+                        <li><a href="#" class="nav-link" data-category="brinco">Brincos</a></li>
+                        <li><a href="#" class="nav-link" data-category="pulseira">Pulseiras</a></li>
+                        <li><a href="#" class="nav-link" data-category="anel">Anéis</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-btn" id="theme-toggle" aria-label="Alternar tema claro/escuro">🌙</button>
+                    <button class="cart-btn" id="cart-open" aria-label="Abrir carrinho">
+                        🛍️ <span class="cart-label">Carrinho</span>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </button>
+                    <div class="mobile-menu">☰</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Carrossel -->
+    <section class="carrossel">
+        <div class="slides">
+            <div class="slide">
+                <img src="https://ik.imagekit.io/c4fhh6eoy/Lumina/carousel/anel" alt="Coleção Exclusiva">
+                <div class="legenda">
+                    <h3>Coleção Exclusiva</h3>
+                    <p>Descubra nossas peças únicas que combinam elegância e sofisticação.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://ik.imagekit.io/c4fhh6eoy/Lumina/carousel/cordao" alt="Brincos">
+                <div class="legenda">
+                    <h3>Brincos Elegantes</h3>
+                    <p>Peças que valorizam sua beleza natural.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://ik.imagekit.io/c4fhh6eoy/Lumina/carousel/cordao" alt="Cordões">
+                <div class="legenda">
+                    <h3>Cordões Elegantes</h3>
+                    <p>Brilho e delicadeza para o dia a dia.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="https://ik.imagekit.io/c4fhh6eoy/Lumina/carousel/pulseira" alt="Pulseiras">
+                <div class="legenda">
+                    <h3>Pulseiras Exclusivas</h3>
+                    <p>Para complementar seu estilo com sofisticação.</p>
+                </div>
+            </div>
+        </div>
+        <div class="controles">
+            <button class="btn anterior">❮</button>
+            <button class="btn proximo">❯</button>
+        </div>
+        <div class="indicadores">
+            <div class="indicador ativo"></div>
+            <div class="indicador"></div>
+            <div class="indicador"></div>
+            <div class="indicador"></div>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title" id="products-title">Produtos em Destaque</h2>
+            <div class="products-grid" id="products-container"></div>
+            <div class="ver-mais-container" id="ver-mais-container" style="display: none;">
+                <button class="ver-mais-btn" id="ver-mais-btn">Ver Mais <span>➡️</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para imagem ampliada -->
+    <div id="imageModal" class="modal">
+        <span class="close-modal" aria-label="Fechar">&times;</span>
+        <p class="zoom-hint">Pinça com dois dedos ou toque duas vezes para ampliar. Arraste para mover.</p>
+        <div class="zoom-stage" id="zoomStage">
+            <img class="modal-content" id="modalImage" alt="Produto ampliado" draggable="false">
+        </div>
+        <div class="zoom-controls">
+            <button id="zoom-out" aria-label="Diminuir zoom">−</button>
+            <button id="zoom-reset" aria-label="Tamanho original">100%</button>
+            <button id="zoom-in" aria-label="Aumentar zoom">+</button>
+        </div>
+    </div>
+
+    <!-- Carrinho -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrinho">
+        <div class="cart-header">
+            <h3>Seu carrinho</h3>
+            <button class="cart-close" id="cart-close" aria-label="Fechar">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></div>
+            <button class="checkout-btn" id="checkout-btn">Finalizar pedido no WhatsApp</button>
+            <button class="clear-btn" id="clear-btn">Esvaziar carrinho</button>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast"></div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Lumina Folheados</h3>
+                    <p>Oferecemos as melhores semijoias com qualidade e design exclusivo para valorizar seu estilo.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Categorias</h3>
+                    <ul>
+                        <li><a href="#" data-category="cordao">Cordões</a></li>
+                        <li><a href="#" data-category="brinco">Brincos</a></li>
+                        <li><a href="#" data-category="pulseira">Pulseiras</a></li>
+                        <li><a href="#" data-category="anel">Anéis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Úteis</h3>
+                    <ul>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Lumina Folheados. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/zoom.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
