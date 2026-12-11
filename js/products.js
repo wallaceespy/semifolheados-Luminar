@@ -479,29 +479,6 @@ const productsBase = [
       description: "Pulseira Trevo"
     },
   
-    {
-      name: "Pulseira com Pérola",
-      price: "R$19,98",
-      category: "pulseira",
-      image: "/assets/pulseira de bolinhas.jpeg",
-      description: "Pulseira"
-    },
-  
-    {
-      name: "Pulseira com Coração",
-      price: "R$23,98",
-      category: "pulseira",
-      image: "/assets/pulseira de coracao.jpeg",
-      description: "Pulseira"
-    },
-  
-    {
-      name: "Pulseira Borboleta",
-      price: "R$23,98",
-      category: "pulseira",
-      image: "/assets/pulseira borboleta (1).jpeg",
-      description: "Pulseira"
-    },
   
     // Anéis
     {
