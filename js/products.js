@@ -118,6 +118,38 @@ const productsBase = [
       image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/cordao/%20(71).jpeg",
       description: "Cordão"
     },
+
+    {
+      name: "Cordão Flor com Pedras",
+      price: "R$ 29,98",
+      category: "cordao",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/cordao/%20(86).jpeg?updatedAt=1797277829231",
+      description: "Cordão"
+    },
+
+    {
+      name: "Cordão Estrela do Mar com Pedras",
+      price: "R$ 25,98",
+      category: "cordao",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/cordao/(87).jpeg?updatedAt=1797277918243",
+      description: "Cordão"
+    },
+
+    {
+      name: "Cordão Infinito com Pedras",
+      price: "R$ 29,98",
+      category: "cordao",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/cordao/%20(88).jpeg?updatedAt=1797277998699",
+      description: "Cordão"
+    },
+
+    {
+      name: "Cordão Árvore da vida com Pedras",
+      price: "R$ 24,98",
+      category: "cordao",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/cordao/%20(89).jpeg?updatedAt=1797278034225",
+      description: "Cordão"
+    },
   
   
   
@@ -405,6 +437,45 @@ const productsBase = [
       description: "Brinco"
     },
   
+    {  
+      name: "Brinco",
+      price: "R$ 45,98",
+      category: "brinco",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/brincos/%20(92).jpeg",
+      description: "Brinco"
+    },
+
+    {  
+      name: "Brinco",
+      price: "R$ 37,98",
+      category: "brinco",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/brincos/%20(94).jpeg",
+      description: "Brinco"
+    },
+
+    {  
+      name: "Brinco",
+      price: "R$ 29,98",
+      category: "brinco",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/brincos/%20(95).jpeg",
+      description: "Brinco"
+    },
+
+    {  
+      name: "Brinco",
+      price: "R$ 29,98",
+      category: "brinco",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/brincos/%20(96).jpeg",
+      description: "Brinco"
+    },
+
+    {  
+      name: "Brinco",
+      price: "R$ 19,98",
+      category: "brinco",
+      image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/brincos/%20(97).jpeg",
+      description: "Brinco"
+    },
     // Pulseiras
     {
       name: "Pulseira Trevo",
@@ -497,7 +568,7 @@ const productsBase = [
     },
     {
       name: "Anel com Pedras",
-      price: "R$ 24,98",
+      price: "Esgotado",
       category: "anel",
       image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/anel/anel%20(48).jpeg?updatedAt=1795025663298",
       description: "Anel com Pedras"
@@ -511,7 +582,7 @@ const productsBase = [
     },
     {
       name: "Anel",
-      price: "R$ 29,98",
+      price: "Esgotado",
       category: "anel",
       image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/anel/anel%20(46).jpeg?updatedAt=1795025556803",
       description: "Anel"
@@ -530,6 +601,21 @@ const productsBase = [
       image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/anel/anel%20(44).jpeg?updatedAt=1795025394609",
       description: "Anel"
     },
+
+    {
+    name: "Anel",
+    price: "R$ -,98",
+    category: "anel",
+    image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/anel/%20(91).jpeg",
+    description: "Anel"
+  },
+  {
+  name: "Anel",
+  price: "R$ -,98",
+  category: "anel",
+  image: "https://ik.imagekit.io/c4fhh6eoy/Lumina/anel/%20(90).jpeg?updatedAt=1797278230796",
+  description: "Anel"
+},
     
   ];
   
